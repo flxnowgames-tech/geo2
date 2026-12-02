@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema 2 · Construyendo Europa · Estudio</title>
+<style>
+:root{--bg:#eef2f5;--panel:#fff;--ink:#14232e;--muted:#5a6b78;--line:#cfd9e0;--acc:#1f4fa3;--accsoft:#dce6f7;--ok:#1d7a46;--oksoft:#d9f0e3;--bad:#b3341f;--badsoft:#f7dfda;--gold:#c58f00}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a22;--panel:#18262f;--ink:#e8eef2;--muted:#9bacb8;--line:#2c3e4a;--acc:#7aa5ee;--accsoft:#1e3250;--ok:#5fcf93;--oksoft:#16392a;--bad:#f08a77;--badsoft:#43211b;--gold:#e8b930}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:28px 20px 8px;max-width:860px;margin:auto}
+h1{font:700 clamp(25px,5vw,36px)/1.1 Georgia,"Times New Roman",serif;margin:0 0 4px}
+header p{margin:0;color:var(--muted)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:14px}
+nav div{max-width:860px;margin:auto;display:flex;gap:4px;padding:8px 20px;overflow-x:auto}
+nav button{border:0;background:none;color:var(--muted);font-family:inherit;font-size:15px;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--acc);color:#fff}
+button:focus-visible,summary:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:860px;margin:auto;padding:20px}
+section[hidden]{display:none}
+h2{font:700 24px/1.2 Georgia,serif;margin:0 0 14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--acc);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+.body{padding:0 18px 14px}
+.body h4{margin:14px 0 4px;color:var(--acc);font-size:15px}
+.body ul{margin:4px 0;padding-left:20px}
+.body li{margin:3px 0}
+mark{background:var(--accsoft);color:inherit;padding:0 3px;border-radius:3px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:8px;cursor:pointer}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.card{perspective:900px;height:260px;margin:10px 0;cursor:pointer;border-radius:14px}
+.card .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;font:600 20px/1.35 Georgia,serif;overflow:auto}
+.face.back{transform:rotateY(180deg);background:var(--accsoft);font-weight:400;font-size:18px}
+.meta{color:var(--muted);font-size:14px;text-align:center}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.q h3{margin:0 0 12px;font:700 19px/1.35 Georgia,serif}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.ok{background:var(--oksoft);border-color:var(--ok)}
+.opt.bad{background:var(--badsoft);border-color:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-bottom:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.score{font:700 44px Georgia,serif;color:var(--acc)}
+.tl{border-left:3px solid var(--acc);margin-left:8px;padding-left:20px}
+.tl .it{position:relative;margin-bottom:14px}
+.tl .it::before{content:"";position:absolute;left:-29px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--panel);border:3px solid var(--acc)}
+.tl b{font:700 18px Georgia,serif}
+.sub{font:700 18px Georgia,serif;margin:26px 0 10px}
+table{width:100%;border-collapse:collapse;background:var(--panel);font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left;font-weight:700}
+th{background:var(--accsoft)}
+.tw{overflow-x:auto}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}
+.row span:first-child{flex:0 0 190px}
+.row i{display:block;height:16px;background:var(--acc);border-radius:3px;min-width:3px}
+@media(max-width:560px){.row{flex-wrap:wrap}.row span:first-child{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Tema 2 · Construyendo Europa</h1>
+<p>Geografía e Historia · Estudio según el libro de texto (págs. 30–43)</p>
+</header>
+<nav><div role="tablist">
+<button role="tab" aria-selected="true" data-t="resumen">Resumen</button>
+<button role="tab" aria-selected="false" data-t="tarjetas">Tarjetas</button>
+<button role="tab" aria-selected="false" data-t="test">Test</button>
+<button role="tab" aria-selected="false" data-t="datos">Cronología y datos</button>
+</div></nav>
+<main>
+
+<section id="resumen">
+<h2>Resumen del tema</h2>
+<div class="tools"><button class="btn" id="openAll">Abrir todo</button><button class="btn" id="closeAll">Cerrar todo</button></div>
+
+<details open><summary>1. ¿Qué es y qué funciones tiene el Estado?</summary><div class="body">
+<p>Organización política y administrativa que gobierna un territorio de forma independiente. Tiene tres elementos básicos:</p>
+<ul>
+<li><mark>Territorio</mark>: espacio geográfico donde el Estado ejerce su poder. Las fronteras lo separan de otros Estados. No es solo terrestre: incluye subsuelo, espacio aéreo, mar territorial y representaciones diplomáticas en otros países.</li>
+<li><mark>Población</mark>: tiene derecho de nacionalidad y forma la <b>ciudadanía</b>, con capacidad política para intervenir en los asuntos públicos (elegir al Gobierno, generalmente mediante elecciones).</li>
+<li><mark>Soberanía</mark>: capacidad de tomar decisiones vinculantes para la población dentro de su territorio; es la <b>autoridad exclusiva</b> del Estado dentro de sus fronteras.</li></ul>
+<p><b>Estado ≠ Gobierno.</b> El Gobierno es el órgano que administra los poderes del Estado y es <mark>temporal</mark> (cambia según la orientación y las personas).</p>
+<h4>Funciones esenciales</h4>
+<ul><li>Cubrir <b>necesidades básicas</b>: vivienda, alimentación, educación, sanidad, transporte y obras públicas.</li>
+<li>Regular las <b>relaciones laborales</b> mediante leyes y políticas de empleo.</li>
+<li>Dirigir la <b>política económica</b> para favorecer el crecimiento.</li>
+<li>Mantener el <b>orden público</b>, garantizar el respeto de la ley y <b>defender el territorio</b> de agresiones exteriores.</li>
+<li>Participar en la <b>esfera internacional</b> (organismos y relaciones con otros países) mediante el cuerpo diplomático: embajadas y consulados.</li></ul>
+<h4>Estados fallidos</h4>
+<p>No son capaces de cumplir sus funciones principales: sus instituciones no controlan el territorio, no defienden a los ciudadanos ni prestan servicios básicos. Ese <b>vacío de poder</b> lo aprovechan grupos paramilitares, guerrillas y tramas de crimen organizado. Ejemplo: <mark>Somalia</mark> (inestabilidad política, económica y social).</p>
+</div></details>
+
+<details><summary>2. Organización territorial del Estado</summary><div class="body">
+<h4>Estados centralizados</h4>
+<p>El gobierno del territorio recae en la Administración central. No hay entidades políticas fuera del Estado, solo divisiones administrativas.</p>
+<ul><li><mark>Puros o unitarios</mark>: todas las competencias son de la Administración central, que las ejerce de forma total y exclusiva. Hay muy pocos. Ejemplo: <b>Principado de Mónaco</b>.</li>
+<li><mark>Con descentralización administrativa</mark>: las competencias siguen en manos de las instituciones centrales, pero delegan parte en organismos locales y regionales. Ejemplo: <b>Francia</b>.</li></ul>
+<h4>Estados descentralizados</h4>
+<ul><li>La Administración central mantiene su autoridad en todo el territorio, pero los <b>poderes regionales</b> tienen competencias propias.</li>
+<li>Las regiones son entidades políticas, con ley propia, instituciones propias y funcionarios propios. Sus gobiernos y parlamentos tienen <b>capacidad legislativa</b>.</li>
+<li>Los <b>Estados federales</b> son descentralizados con otros nombres: Estados en EE. UU., cantones en Suiza, <i>Länder</i> en Alemania.</li></ul>
+</div></details>
+
+<details><summary>3. ¿Cómo se gobiernan los Estados?</summary><div class="body">
+<h4>Regímenes democráticos</h4>
+<ul><li>Derecho a presentarse a las elecciones y a votar libremente; deben garantizarse los resultados.</li>
+<li>Ley básica: la <b>Constitución</b> (derechos y deberes de la ciudadanía).</li>
+<li><b>Separación de poderes</b>: <mark>legislativo</mark> (Parlamento: aprueba leyes y controla al Gobierno), <mark>ejecutivo</mark> (ministerios: aplica las leyes y dirige la administración), <mark>judicial</mark> (jueces y tribunales: vela por el cumplimiento de las leyes).</li>
+<li>Según quién ostente la jefatura del Estado: <b>monarquías</b> (rey hereditario) o <b>repúblicas</b> (presidente electo).</li>
+<li>Rasgos: poder ejercido por personas elegidas por todos, elecciones y partidos, libertad de expresión, derechos fundamentales.</li></ul>
+<h4>Regímenes autoritarios: dictaduras</h4>
+<ul><li>No hay mecanismos de participación; el poder lo tiene <b>una persona o un grupo</b>, que concentra todos los poderes.</li>
+<li>Represión de ideologías opuestas; sin pluralismo político ni alternancia.</li>
+<li>No hay Constitución; las leyes se imponen. Se aplica la ley con arbitrariedad y no se reconocen derechos.</li>
+<li>Pueden ser <mark>militares</mark>, <mark>de partido único</mark> o <mark>personalistas</mark>.</li></ul>
+<h4>Regímenes híbridos (falsas democracias)</h4>
+<ul><li>Comparten elementos de democracia y autoritarismo. Incumplen requisitos como pluralidad de partidos, respeto a los derechos humanos, transparencia electoral, libertad de expresión y separación de poderes.</li>
+<li>Se mantienen formalmente los principios democráticos, pero con poca transparencia electoral, recorte de la libertad de prensa y vulneración de derechos humanos.</li>
+<li>La Constitución se manipula y las fuerzas afines al régimen salen favorecidas.</li></ul>
+<h4>Datos del mapa (2022, EIU)</h4>
+<ul><li><mark>43,1 %</mark> de los países son democráticos y <mark>21,6 %</mark> son híbridos.</li>
+<li>Los regímenes no democráticos agrupan al <mark>35,3 %</mark> de los países y a más de 3.000 millones de personas.</li></ul>
+</div></details>
+
+<details><summary>4. El Estado español</summary><div class="body">
+<ul><li>Constitución de <mark>1978</mark>: España es un Estado <b>social, democrático y de derecho</b>, con organización territorial <b>descentralizada</b>.</li>
+<li><b>Monarquía parlamentaria</b>: el Rey es la máxima autoridad del Estado, pero el poder reside en el pueblo (sufragio universal).</li></ul>
+<h4>Organización institucional</h4>
+<ul><li><b>La Corona</b> (jefatura del Estado): el Rey es árbitro y moderador de las instituciones, representa al Estado en las relaciones internacionales y ostenta la jefatura superior del Ejército.</li>
+<li><b>Cortes Generales</b> (legislativo): dos cámaras, <mark>Congreso de los Diputados y Senado</mark>, elegidas por sufragio universal. Elaboran y aprueban las leyes y los presupuestos. Son depositarias de la soberanía nacional.</li>
+<li><b>Gobierno</b> (ejecutivo): presidente, vicepresidentes y ministros. Lo nombra el Presidente del Gobierno, elegido por el Congreso. Dirige la política interior y exterior, propone proyectos de ley y elabora los presupuestos.</li>
+<li><b>Tribunales de justicia</b> (judicial): jueces y magistrados; <b>Consejo General del Poder Judicial</b>. Garantizan el cumplimiento de la ley con independencia e imparcialidad.</li></ul>
+<h4>Organización territorial</h4>
+<ul><li><mark>17 Comunidades Autónomas</mark> y <mark>2 Ciudades Autónomas</mark> (Ceuta y Melilla).</li>
+<li><mark>50 provincias</mark> (Diputaciones Provinciales) y más de <mark>8.000 municipios</mark> (Ayuntamientos). Islas: Consejos en Baleares y Cabildos en Canarias.</li>
+<li>Competencias exclusivas del Estado: relaciones internacionales y defensa; administración de justicia; sistema monetario y Hacienda.</li>
+<li><b>Comunidades Autónomas</b>: su <b>Estatuto de Autonomía</b> establece sus competencias. Parlamento o Asamblea (diputados por sufragio universal; aprueba leyes autonómicas y presupuestos y controla al Gobierno) y Gobierno o Consejo (presidente y consejeros; ejecuta y hace cumplir las leyes). Pueden tener varias provincias o ser uniprovinciales.</li>
+<li><b>Administración local</b>: <i>Diputación Provincial</i> (diputados provinciales y presidente; coopera con los municipios y coordina actuaciones supramunicipales) y <i>Ayuntamiento</i> (alcalde y concejales; resuelve problemas y necesidades: bienestar social, educación, seguridad, urbanismo).</li></ul>
+<h4>Sistema fiscal</h4>
+<ul><li>Impuestos <b>directos</b>: según salario o beneficios. <b>Indirectos</b>: relacionados con el consumo, como el IVA. Más de la mitad de los ingresos provienen de los directos.</li>
+<li>Es <mark>progresivo</mark>: a más capacidad económica, más tributos. Se paga a la Administración Central, a las CC. AA. y a los Ayuntamientos.</li></ul>
+</div></details>
+
+<details><summary>5. La Comunidad de Andalucía</summary><div class="body">
+<ul><li>Se constituyó en Comunidad Autónoma el <mark>20 de octubre de 1981</mark>, con la aprobación en referéndum de su primer Estatuto.</li>
+<li>El <mark>18 de febrero de 2007</mark> se aprobó un nuevo Estatuto, con más competencias y mayor autonomía.</li>
+<li>El <b>Estatuto de Autonomía</b> es la ley básica de la Comunidad: establece las instituciones de gobierno y regula sus competencias. Tiene <b>45 artículos</b>.</li>
+<li>Competencias propias: política hidráulica, ordenación del litoral. Compartidas con el Estado: planificación energética, inmigración.</li></ul>
+<h4>Organización territorial</h4>
+<ul><li><b>Municipios</b>: entidades básicas. Cada uno tiene su territorio, habitantes y Ayuntamiento. Dentro hay un núcleo principal y otros menores: aldeas, barrios y cortijadas.</li>
+<li><b>Provincias</b>: <mark>ocho</mark> (Almería, Cádiz, Córdoba, Granada, Huelva, Jaén, Málaga y Sevilla), gobernadas por las <b>Diputaciones</b>.</li>
+<li><b>Comarca</b>: entidad voluntaria que agrupa municipios limítrofes con características similares.</li></ul>
+<h4>Instituciones</h4>
+<ul><li><b>Parlamento de Andalucía</b> (legislativo): elegido por sufragio universal; <mark>109 diputados</mark> (mayoría absoluta: <mark>55</mark>). Elabora y aprueba leyes, controla al Consejo de Gobierno y aprueba los presupuestos.</li>
+<li><b>Presidente/a de la Junta</b>: elegido por el Parlamento y nombrado por el Rey. Es el máximo representante de la Comunidad, designa a los consejeros, dirige y coordina al Consejo de Gobierno y convoca elecciones.</li>
+<li><b>Consejo de Gobierno</b> (ejecutivo): presidente y consejeros (elegidos por el presidente). Dirige la política comunitaria, propone leyes al Parlamento y hace cumplir las leyes.</li>
+<li><b>Tribunal Superior de Justicia de Andalucía</b> (judicial): máxima institución judicial de la Comunidad y de Ceuta y Melilla.</li>
+<li><b>Defensor del Pueblo Andaluz</b>: nombrado por el Parlamento cada <mark>5 años</mark>; defiende los derechos y libertades.</li></ul>
+</div></details>
+
+<details><summary>6. La Unión Europea: construcción y objetivos</summary><div class="body">
+<p>Organización de <mark>27</mark> países europeos que ceden parte de su soberanía para forjar un proyecto económico, social y político común. Surge tras la II Guerra Mundial para evitar contiendas y promover la paz y el desarrollo.</p>
+<h4>Construcción</h4>
+<ul><li><b>1949</b>: Consejo de Europa (progreso económico y social, defensa de los derechos humanos y libertades).</li>
+<li><b>1951</b>: Robert Schuman propone la <b>CECA</b> (Francia, Alemania Occidental, Italia, Bélgica, Países Bajos y Luxemburgo): eliminar la competencia entre Estados y regular la explotación de carbón y acero.</li>
+<li><b>1957</b>: <b>Tratado de Roma</b>: crea la <b>CEE</b> y el <b>EURATOM</b>.</li>
+<li>Desde <b>1973</b> se amplía hasta 28 miembros. En 2016 el Reino Unido pidió salir; efectivo en enero de <b>2020</b> (<b>Brexit</b>).</li></ul>
+<h4>El proyecto de integración</h4>
+<ul><li>La CEE creó una unión aduanera y económica con libre circulación de mercancías, capitales, servicios y personas, política económica común y exigencia de sistemas democráticos.</li>
+<li><b>Acta Única Europea (1987)</b> → mercado único europeo.</li>
+<li><b>Schengen</b> (1985, aplicado en 1995): suprimió las fronteras entre los países integrantes y estableció controles comunes en las exteriores.</li>
+<li><b>Tratado de Maastricht (1992)</b>: la UE adquiere carácter político y social. Trajo la unión monetaria (el <mark>euro en 2002</mark>, en 11 de los 15 estados), el <b>Fondo de Cohesión</b> (ayuda a regiones menos desarrolladas) y la <b>ciudadanía europea</b>.</li>
+<li>Después: Alto Representante para la Política Exterior y de Seguridad Común, Carta de los Derechos Fundamentales (2001) y Constitución para Europa (2004), que <b>no se ratificó</b> por el «no» en referéndums de Francia y Países Bajos.</li></ul>
+<h4>Financiación</h4>
+<ul><li>Aportaciones de los Estados miembros (proporcionales a su riqueza), derechos de importación (a productos de países no miembros) y un porcentaje del IVA.</li></ul>
+<h4>Derechos de la ciudadanía europea</h4>
+<ul><li>Viajar, residir, estudiar y trabajar en cualquier país de la UE.</li>
+<li>Atención médica con la tarjeta sanitaria europea.</li>
+<li>Garantía de los derechos de la Carta de los Derechos Fundamentales.</li>
+<li>Votar en las elecciones municipales (si se reside en un municipio de la UE) y en las del Parlamento Europeo.</li>
+<li>Defender sus intereses: reclamaciones al <b>Defensor del Pueblo europeo (Ombudsman)</b> y peticiones al Parlamento Europeo.</li></ul>
+</div></details>
+
+<details><summary>7. La UE y Andalucía: instituciones y retos</summary><div class="body">
+<h4>Instituciones de la UE</h4>
+<ul><li><b>Parlamento Europeo</b>: representa a los ciudadanos, elegido directamente. Aprueba la legislación, elige a quien preside la Comisión, aprueba el presupuesto anual y revisa su ejecución.</li>
+<li><b>Consejo Europeo</b>: jefes de Estado o de Gobierno. Marca las prioridades.</li>
+<li><b>Consejo de la UE</b>: representa a los gobiernos de cada Estado. Aprueba políticas, legislación y presupuesto anual.</li>
+<li><b>Comisión Europea</b>: defiende los intereses de la UE en conjunto, propone la legislación y los programas y gestiona políticas y presupuesto.</li>
+<li><b>Banco Central Europeo</b>: política económica. <b>Tribunal de Cuentas Europeo</b>: controla el cumplimiento de los presupuestos. <b>Tribunal de Justicia</b>: vela por el cumplimiento del derecho comunitario.</li>
+<li>Sedes: Bruselas, Estrasburgo, Fráncfort y Luxemburgo.</li></ul>
+<h4>Retos de futuro</h4>
+<ul><li>Conflictos armados en Europa (Balcanes, Cáucaso, Ucrania).</li>
+<li>Euroescepticismo, populismo y ataques al Estado de derecho (Polonia, Hungría).</li>
+<li>Crisis del euro (2010) y de la COVID-19: caída del PIB europeo superior al 7 %. Emergencia climática y transición a la energía verde.</li>
+<li>Liderazgo de EE. UU. y China → <b>debilidad geopolítica</b> europea; se necesita una política exterior común.</li></ul>
+<h4>Andalucía en la UE</h4>
+<ul><li>Cuarta región más extensa de la UE (~2 % de su superficie). Frontera meridional de Europa, <b>puente entre Europa y el Magreb</b>.</li>
+<li>Considerada <b>región de convergencia</b>: recibe ayudas de la Política Regional europea (Fondo Europeo de Desarrollo Regional).</li>
+<li>Impulso al <b>sector primario</b> (olivar para exportación) y al <b>terciario</b> (turismo y comercio exterior). Exporta más (59,6 %) de lo que importa (29,7 %).</li>
+<li>Debe asumir políticas como la Política Agraria Común.</li>
+<li>Riesgo: la entrada de países del Este puede desplazar el centro de la política comunitaria hacia ellos y alejar a Andalucía de los objetivos de cohesión.</li></ul>
+</div></details>
+
+<details><summary>8. Relaciones internacionales y la ONU</summary><div class="body">
+<ul><li>Los Estados forman la <b>sociedad internacional</b>; sus vínculos son las <b>relaciones internacionales</b> (comerciales, sociales y culturales). Son clave las <b>embajadas</b> y delegaciones diplomáticas.</li>
+<li><b>Relaciones bilaterales</b>: acuerdos entre dos países. <b>Organizaciones internacionales</b>: reúnen a varios miembros para colaborar, resolver problemas comunes y evitar conflictos.</li>
+<li><b>Tratados o convenios internacionales</b> y Declaraciones Internacionales de Derechos.</li>
+<li>Clasificación: <b>por ámbito territorial</b> (mundial: ONU; regional: UE, ASEAN) y <b>por objetivos</b> (generales: ONU; económico: Mercosur; defensa y seguridad: OTAN).</li>
+<li>Funciones de las embajadas: representar a España, proteger sus intereses, asistir a los españoles, negociar con el gobierno extranjero, informar sobre el país, y fomentar relaciones económicas, comerciales, culturales y científicas.</li></ul>
+<h4>La ONU</h4>
+<ul><li>Fundada en <mark>1945</mark>, poco después de la II Guerra Mundial. Objetivos: preservar la <b>paz mundial</b> y defender los <b>derechos humanos</b>; ayudar a mejorar la vida de los necesitados y resolver conflictos por medios pacíficos.</li>
+<li><mark>193</mark> Estados miembros; principal foro de mediación y cooperación internacional.</li>
+<li><b>Asamblea General</b>: los 193 miembros; hace recomendaciones.</li>
+<li><b>Consejo de Seguridad</b>: establece, mantiene y consolida la paz; 5 miembros permanentes y 10 no permanentes.</li>
+<li><b>Secretario General</b>: administra y coordina las políticas y media ante los conflictos.</li>
+<li><b>Corte Internacional de Justicia</b>: soluciona controversias entre países.</li>
+<li><b>Consejo Económico y Social</b>: hace indicaciones económicas y sociales.</li>
+<li>Organismos vinculados (con normativa y presupuesto propios): <b>UNESCO</b> (educación, ciencia, cultura), <b>FAO</b> (alimentación y agricultura), <b>UNICEF</b> (infancia), <b>OMS</b> (salud).</li></ul>
+<h4>ONG</h4>
+<p>Entidad pública de carácter internacional con fines humanitarios y sociales que <b>no depende de los gobiernos</b>.</p>
+<ul><li><b>Cruz Roja</b>: acciones humanitarias; 2.214 M€; más de 100 países.</li>
+<li><b>Save the Children</b>: protección de la infancia; 2.500 M€; ~122 países.</li>
+<li><b>Médicos Sin Fronteras</b>: acciones humanitarias; 2.168 M€; más de 70 países.</li>
+<li><b>Greenpeace</b>: naturaleza y medioambiente; 103,7 M€; ~55 países.</li>
+<li><b>WWF</b>: naturaleza y medioambiente; 307,8 M€; ~100 países.</li></ul>
+</div></details>
+</section>
+
+<section id="tarjetas" hidden>
+<h2>Tarjetas de repaso</h2>
+<p class="meta" id="cmeta"></p>
+<div class="card" id="card" tabindex="0" role="button" aria-label="Girar tarjeta"><div class="in"><div class="face" id="cf"></div><div class="face back" id="cb"></div></div></div>
+<div class="tools" style="justify-content:center">
+<button class="btn" id="prev">Anterior</button><button class="btn main" id="flip">Girar</button><button class="btn" id="next">Siguiente</button><button class="btn" id="shuf">Mezclar</button>
+</div>
+</section>
+
+<section id="test" hidden>
+<h2>Test de autoevaluación</h2>
+<div id="quiz"></div>
+</section>
+
+<section id="datos" hidden>
+<h2>Cronología de la UE</h2>
+<div class="tl" id="tl"></div>
+<div class="sub">La UE, España y Andalucía (2022-2023)</div>
+<div class="tw"><table>
+<tr><th>Áreas</th><th>Superficie (km²)</th><th>Población</th><th>Densidad (hab./km²)</th><th>PIB per cápita (€)</th><th>Paro (%)</th></tr>
+<tr><td>Unión Europea</td><td>4.237.473</td><td>448.387.872</td><td>105,8</td><td>40.990</td><td>6,4</td></tr>
+<tr><td>España</td><td>505.990</td><td>48.085.361</td><td>95</td><td>30.320</td><td>12,1</td></tr>
+<tr><td>Andalucía</td><td>87.599</td><td>8.620.120</td><td>98,4</td><td>21.091</td><td>17,6</td></tr>
+</table></div>
+<div class="sub">¿En qué invierte la UE? (presupuesto 2021-27: 1.824.300 M€)</div>
+<div id="gasto"></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==b.dataset.t);
+  window.scrollTo(0,0);
+});
+$('#openAll').onclick=()=>document.querySelectorAll('#resumen details').forEach(d=>d.open=true);
+$('#closeAll').onclick=()=>document.querySelectorAll('#resumen details').forEach(d=>d.open=false);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* Tarjetas */
+let cards=[
+["Tres elementos del Estado","Territorio, población y soberanía."],
+["Territorio: ¿qué incluye además del suelo?","Subsuelo, espacio aéreo, mar territorial y representaciones diplomáticas en otros países."],
+["Población y ciudadanía","La población tiene derecho de nacionalidad y forma la ciudadanía, con capacidad política para intervenir en los asuntos públicos."],
+["Soberanía","Capacidad de tomar decisiones vinculantes dentro del territorio; autoridad exclusiva del Estado dentro de sus fronteras."],
+["Estado frente a Gobierno","El Gobierno administra los poderes del Estado y es temporal. El Estado es permanente."],
+["Funciones esenciales del Estado","Necesidades básicas, relaciones laborales, política económica, orden público y defensa, y esfera internacional."],
+["Estado fallido","No controla el territorio, no defiende a los ciudadanos ni presta servicios básicos. Ejemplo: Somalia."],
+["Estado centralizado puro o unitario","Todas las competencias en la Administración central. Ejemplo: Principado de Mónaco."],
+["Centralizado con descentralización administrativa","Las competencias siguen siendo centrales, pero se delega parte en organismos locales y regionales. Ejemplo: Francia."],
+["Estado descentralizado","Las regiones son entidades políticas con competencias, leyes e instituciones propias, y capacidad legislativa."],
+["Estados federales: otros nombres","Estados (EE. UU.), cantones (Suiza), Länder (Alemania)."],
+["Separación de poderes","Legislativo (Parlamento), ejecutivo (ministerios) y judicial (jueces y tribunales)."],
+["Rasgos de una democracia","Poder de personas elegidas por todos, elecciones y partidos, libertad de expresión y derechos fundamentales."],
+["Rasgos de una dictadura","Poder de una persona o grupo por la fuerza, sin Constitución ni separación de poderes, sin elecciones ni partidos, arbitrariedad y sin derechos."],
+["Tipos de dictadura","Militares, de partido único y personalistas."],
+["Régimen híbrido (falsa democracia)","Mantiene formalmente principios democráticos, pero con poca transparencia electoral, recorte de libertad de prensa y vulneración de derechos."],
+["Mapa de regímenes 2022 (EIU)","43,1 % democráticos, 21,6 % híbridos y 35,3 % no democráticos."],
+["Constitución española","Aprobada en 1978. Estado social, democrático y de derecho; monarquía parlamentaria y organización descentralizada."],
+["Cortes Generales","Poder legislativo. Dos cámaras: Congreso de los Diputados y Senado. Elaboran leyes y presupuestos."],
+["¿Quién nombra al Gobierno en España?","El Presidente del Gobierno, elegido por el Congreso de los Diputados."],
+["Funciones del Rey","Jefe del Estado, árbitro y moderador de las instituciones, representa al Estado en el exterior y tiene la jefatura superior del Ejército."],
+["Competencias exclusivas del Estado","Relaciones internacionales y defensa, administración de justicia, sistema monetario y Hacienda."],
+["Organización territorial de España","17 CC. AA., 2 ciudades autónomas, 50 provincias y más de 8.000 municipios."],
+["Estatuto de Autonomía","Establece las competencias de cada Comunidad Autónoma."],
+["Diputación Provincial y Ayuntamiento","Diputación: coopera con municipios y coordina actuaciones supramunicipales. Ayuntamiento: alcalde y concejales; resuelven las necesidades de la ciudadanía."],
+["Impuestos directos e indirectos","Directos: salario o beneficios (más de la mitad de los ingresos). Indirectos: consumo, como el IVA."],
+["Sistema fiscal progresivo","A más capacidad económica, más tributos."],
+["Estatutos de Andalucía","Primer Estatuto: referéndum y Comunidad Autónoma el 20-oct-1981. Nuevo Estatuto: 18-feb-2007."],
+["Competencias de Andalucía","Propias: política hidráulica y ordenación del litoral. Compartidas: planificación energética e inmigración."],
+["Entidades territoriales de Andalucía","Municipios (entidades básicas), 8 provincias (Diputaciones) y comarcas (voluntarias)."],
+["Parlamento de Andalucía","Legislativo. 109 diputados, mayoría absoluta 55. Hace leyes, controla al Consejo de Gobierno y aprueba presupuestos."],
+["Presidente/a de la Junta de Andalucía","Elegido por el Parlamento y nombrado por el Rey. Designa a los consejeros, dirige el Consejo de Gobierno y convoca elecciones."],
+["Defensor del Pueblo Andaluz","Nombrado por el Parlamento cada 5 años; defiende los derechos y libertades."],
+["TSJA","Tribunal Superior de Justicia de Andalucía: máxima institución judicial de la Comunidad y de Ceuta y Melilla."],
+["1949 · 1951 · 1957","Consejo de Europa · CECA (Schuman) · Tratado de Roma (CEE y EURATOM)."],
+["1987 · 1992 · 2002","Acta Única Europea (mercado único) · Maastricht (UE, unión monetaria) · euro."],
+["Schengen","Acordado en 1985, aplicado en 1995. Suprime fronteras interiores y fija controles comunes en las exteriores."],
+["Fondo de Cohesión","Ayuda a las regiones menos desarrolladas de la UE."],
+["Constitución para Europa (2004)","No se ratificó por el resultado negativo de los referéndums en Francia y Países Bajos."],
+["Brexit","El Reino Unido pidió salir en 2016 y la salida fue efectiva en enero de 2020."],
+["Financiación de la UE","Aportaciones de los Estados (proporcionales a su riqueza), derechos de importación y un porcentaje del IVA."],
+["Derechos de la ciudadanía europea","Viajar, residir, estudiar y trabajar; tarjeta sanitaria; Carta de Derechos; voto municipal y europeo; Ombudsman y peticiones al Parlamento Europeo."],
+["Parlamento Europeo","Representa a los ciudadanos (elegido directamente). Aprueba legislación y presupuesto, y elige a quien preside la Comisión."],
+["Consejo Europeo","Jefes de Estado o de Gobierno. Marca las prioridades."],
+["Consejo de la UE","Representa a los gobiernos de cada Estado. Aprueba políticas, legislación y presupuesto."],
+["Comisión Europea","Defiende los intereses de la UE, propone legislación y programas y gestiona políticas y presupuesto."],
+["BCE, Tribunal de Cuentas y Tribunal de Justicia","Política económica · controla el cumplimiento de los presupuestos · vela por el derecho comunitario."],
+["Retos de futuro de la UE","Conflictos armados, euroescepticismo, crisis del euro y COVID, emergencia climática y debilidad geopolítica."],
+["Andalucía en la UE","Cuarta región más extensa, puente con el Magreb y región de convergencia. Recibe fondos como el FEDER y la PAC."],
+["ONU","Fundada en 1945 con 193 miembros. Paz mundial y derechos humanos."],
+["Consejo de Seguridad de la ONU","Mantiene la paz. 5 miembros permanentes y 10 no permanentes."],
+["Organismos vinculados a la ONU","UNESCO (educación, ciencia y cultura), FAO (alimentación), UNICEF (infancia), OMS (salud)."],
+["Clasificación de organizaciones internacionales","Por ámbito territorial (ONU, UE, ASEAN) y por objetivos (Mercosur: economía; OTAN: defensa y seguridad)."],
+["ONG","Entidad de carácter internacional con fines humanitarios y sociales que no depende de los gobiernos."],
+["Cruz Roja, Save the Children, MSF, Greenpeace, WWF","Acción humanitaria · infancia · acción humanitaria · naturaleza y medioambiente · naturaleza y medioambiente."]
+];
+let ci=0;
+function showCard(){
+  $('#card').classList.remove('flip');
+  $('#cf').textContent=cards[ci][0];$('#cb').textContent=cards[ci][1];
+  $('#cmeta').textContent='Tarjeta '+(ci+1)+' de '+cards.length;
+}
+const flip=()=>$('#card').classList.toggle('flip');
+$('#card').onclick=flip;$('#flip').onclick=flip;
+$('#card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+$('#next').onclick=()=>{ci=(ci+1)%cards.length;showCard()};
+$('#prev').onclick=()=>{ci=(ci-1+cards.length)%cards.length;showCard()};
+$('#shuf').onclick=()=>{shuffle(cards);ci=0;showCard()};
+showCard();
+
+/* Test: [pregunta, correcta, [incorrectas]] */
+const Q=[
+["¿Qué elemento del Estado es la autoridad exclusiva dentro de sus fronteras?","Soberanía",["Territorio","Población","Gobierno"]],
+["El territorio del Estado incluye…","Subsuelo, espacio aéreo, mar territorial y embajadas",["Solo el suelo terrestre","Solo las fronteras","Solo el mar y el aire"]],
+["El Gobierno, a diferencia del Estado, es…","Temporal",["Permanente","Exclusivo de las monarquías","Ajeno a los poderes del Estado"]],
+["Un Estado que no controla su territorio ni presta servicios básicos es un Estado…","Fallido",["Unitario","Federal","Híbrido"]],
+["¿Qué país se cita como ejemplo de Estado fallido?","Somalia",["Mónaco","Francia","Hungría"]],
+["¿Qué ejemplo se da de Estado centralizado puro o unitario?","Mónaco",["Francia","Suiza","Alemania"]],
+["Francia es un Estado…","Centralizado con descentralización administrativa",["Federal","Unitario puro","Descentralizado con parlamentos regionales"]],
+["Los cantones de Suiza y los Länder de Alemania son entidades de Estados…","Federales (descentralizados)",["Unitarios","Centralizados","Fallidos"]],
+["¿Qué poder vela por el cumplimiento de las leyes?","Judicial",["Legislativo","Ejecutivo","Monárquico"]],
+["¿Cuál NO es un rasgo de una dictadura?","Constitución que garantiza derechos",["Poder en una persona o grupo","Arbitrariedad en la aplicación de la ley","Ausencia de partidos y elecciones"]],
+["Un régimen con principios democráticos solo formales y poca transparencia electoral es…","Híbrido",["Democrático","Unitario","Federal"]],
+["Según el mapa de 2022, ¿qué porcentaje de países es democrático?","43,1 %",["21,6 %","35,3 %","50 %"]],
+["¿Qué cámaras forman las Cortes Generales?","Congreso de los Diputados y Senado",["Congreso y Parlamento","Senado y Diputación","Cortes y Consejo"]],
+["¿Quién elige al Presidente del Gobierno en España?","El Congreso de los Diputados",["El Rey directamente","El Senado","Los tribunales"]],
+["¿Cuál es una competencia exclusiva del Estado español?","Relaciones internacionales y defensa",["Política hidráulica","Urbanismo municipal","Ordenación del litoral"]],
+["¿Cuántas provincias tiene España?","50",["17","19","52"]],
+["¿Qué gobierna las islas Canarias a nivel insular?","Los Cabildos",["Los Consejos","Las Diputaciones","Los Ayuntamientos"]],
+["¿Qué órgano coordina actuaciones supramunicipales?","La Diputación Provincial",["El Ayuntamiento","El Senado","El Consejo de Gobierno"]],
+["El IVA es un impuesto…","Indirecto",["Directo","Progresivo sobre la renta","Local"]],
+["¿Cuándo se constituyó Andalucía como Comunidad Autónoma?","20 de octubre de 1981",["28 de febrero de 1980","18 de febrero de 2007","6 de diciembre de 1978"]],
+["¿Cuándo se aprobó el nuevo Estatuto de Andalucía?","18 de febrero de 2007",["20 de octubre de 1981","1978","2004"]],
+["¿Qué competencia es compartida entre Andalucía y el Estado?","Planificación energética e inmigración",["Política hidráulica","Ordenación del litoral","Defensa"]],
+["¿Cuántos diputados tiene el Parlamento de Andalucía?","109",["55","100","110"]],
+["¿Cuál es la mayoría absoluta en el Parlamento andaluz?","55 diputados",["50","60","109"]],
+["¿Quién nombra al presidente de la Junta de Andalucía?","El Rey, tras ser elegido por el Parlamento",["El Congreso","Los consejeros","El Defensor del Pueblo"]],
+["¿Cada cuánto nombra el Parlamento al Defensor del Pueblo Andaluz?","Cada 5 años",["Cada 4 años","Cada 3 años","Cada 8 años"]],
+["¿Qué institución es la máxima autoridad judicial de Andalucía?","Tribunal Superior de Justicia",["Consejo de Gobierno","Defensor del Pueblo","Diputación"]],
+["¿Quién propuso crear la CECA en 1951?","Robert Schuman",["Simone Veil","Jean Monnet","Angela Merkel"]],
+["¿Qué creó el Tratado de Roma (1957)?","La CEE y EURATOM",["La Unión Europea","El euro","Schengen"]],
+["¿Qué impulsó el Acta Única Europea (1987)?","El mercado único europeo",["El euro","La Carta de Derechos","El Brexit"]],
+["¿Qué tratado de 1992 consolidó la UE como unión política y social?","Maastricht",["Roma","Schengen","Lisboa"]],
+["¿Cuándo comenzó a circular el euro?","2002",["1992","1995","2004"]],
+["¿Por qué no se ratificó la Constitución para Europa (2004)?","Por el «no» en referéndums de Francia y Países Bajos",["Por el Brexit","Por la crisis del euro","Por el veto de Alemania"]],
+["¿Qué ayuda a las regiones menos desarrolladas de la UE?","El Fondo de Cohesión",["El BCE","El Ombudsman","Schengen"]],
+["¿Cuál es una fuente de financiación de la UE?","Un porcentaje del IVA",["Los impuestos de las ONG","Las ventas del BCE","Las multas de la ONU"]],
+["¿A qué institución se puede reclamar si se incumplen los derechos de la ciudadanía europea?","Defensor del Pueblo europeo (Ombudsman)",["Consejo Europeo","Banco Central Europeo","Tribunal de Cuentas"]],
+["¿Qué institución europea elige a quien preside la Comisión?","Parlamento Europeo",["Consejo Europeo","Tribunal de Justicia","BCE"]],
+["¿Qué institución está formada por jefes de Estado o de Gobierno?","Consejo Europeo",["Consejo de la UE","Comisión Europea","Parlamento Europeo"]],
+["¿Qué institución propone la legislación de la UE?","Comisión Europea",["Consejo Europeo","Tribunal de Justicia","Tribunal de Cuentas"]],
+["¿Qué institución controla el cumplimiento de los presupuestos de la UE?","Tribunal de Cuentas Europeo",["Tribunal de Justicia","BCE","Comisión Europea"]],
+["¿Cuál NO es un reto de futuro citado para la UE?","La falta de moneda común",["El euroescepticismo","La emergencia climática","La debilidad geopolítica"]],
+["Andalucía es considerada por la UE como…","Región de convergencia",["Región fundadora","Región industrial","Región neutral"]],
+["¿Qué papel geopolítico tiene Andalucía?","Puente entre Europa y el Magreb",["Frontera con Rusia","Puerta del Báltico","Sede de la UE"]],
+["¿Qué es Mercosur?","Organización económica",["Alianza de defensa","Organismo de la ONU","Tribunal internacional"]],
+["¿Qué organización internacional se centra en la defensa y seguridad?","OTAN",["ASEAN","Mercosur","UNESCO"]],
+["¿Cuántos Estados miembros tiene la ONU?","193",["27","50","200"]],
+["¿Cuántos miembros permanentes tiene el Consejo de Seguridad?","5",["10","15","193"]],
+["¿Qué órgano de la ONU soluciona controversias entre países?","Corte Internacional de Justicia",["Asamblea General","Consejo Económico y Social","UNICEF"]],
+["UNICEF se dedica a…","La infancia",["La alimentación","La salud mundial","La cultura"]],
+["¿Qué ONG se dedica a la protección de la naturaleza y el medioambiente?","Greenpeace y WWF",["Cruz Roja y MSF","Save the Children y Cruz Roja","MSF y UNICEF"]]
+];
+let qs,qi,sc;
+function start(){qs=shuffle(Q.slice()).slice(0,20);qi=0;sc=0;render()}
+function render(){
+  const box=$('#quiz');
+  if(qi>=qs.length){
+    const p=Math.round(sc/qs.length*100);
+    box.innerHTML='<div class="q" style="text-align:center"><div class="score">'+sc+' / '+qs.length+'</div><p>'+(p>=90?'Excelente, dominas el tema.':p>=60?'Vas bien. Repasa los fallos en el resumen.':'Repasa el resumen y las tarjetas, y vuelve a intentarlo.')+'</p><button class="btn main" id="again">Nuevo test</button></div>';
+    $('#again').onclick=start;return;
+  }
+  const [q,ok,bad]=qs[qi],opts=shuffle([ok,...bad]);
+  box.innerHTML='<div class="bar"><i style="width:'+(qi/qs.length*100)+'%"></i></div><p class="meta">Pregunta '+(qi+1)+' de '+qs.length+'</p><div class="q"><h3></h3><div id="o"></div><div class="tools" style="margin:12px 0 0"><button class="btn main" id="nx" hidden>Siguiente</button></div></div>';
+  box.querySelector('h3').textContent=q;
+  opts.forEach(t=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=t;
+    b.onclick=()=>{
+      document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===ok)x.classList.add('ok')});
+      if(t===ok)sc++;else b.classList.add('bad');
+      $('#nx').hidden=false;$('#nx').textContent=qi===qs.length-1?'Ver resultado':'Siguiente';$('#nx').focus();
+    };
+    $('#o').appendChild(b);
+  });
+  $('#nx').onclick=()=>{qi++;render()};
+}
+start();
+
+/* Datos */
+const T=[["1949","Consejo de Europa"],["1951","CECA, propuesta por Robert Schuman"],["1957","Tratado de Roma: CEE y EURATOM"],["1973","Comienza la ampliación (hasta 28 miembros)"],["1985 / 1995","Acuerdo de Schengen: firmado en 1985, aplicado en 1995"],["1987","Acta Única Europea: mercado único"],["1992","Tratado de Maastricht: unión política y social, unión monetaria"],["2001","Carta de los Derechos Fundamentales"],["2002","El euro empieza a circular"],["2004","Constitución para Europa: no se ratifica"],["2016","El Reino Unido pide abandonar la UE"],["2020","Salida efectiva del Reino Unido (Brexit)"]];
+$('#tl').innerHTML=T.map(([y,t])=>'<div class="it"><b>'+y+'</b><div>'+t+'</div></div>').join('');
+const G=[["Recuperación, desarrollo y cohesión",60.3],["Desarrollo rural, pesca, clima y medioambiente",20.5],["Mercado único, investigación y economía digital",7.9],["Ayuda al desarrollo y preadhesión",5.4],["Administración pública europea",4],["Migración y gestión de fronteras",1.2],["Seguridad y defensa",0.7]];
+$('#gasto').innerHTML=G.map(([n,v])=>'<div class="row"><span>'+n+'</span><i style="width:'+v*4+'px"></i><b>'+String(v).replace('.',',')+' %</b></div>').join('');
+</script>
+</body>
+</html>
